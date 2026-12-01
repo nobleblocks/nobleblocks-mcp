@@ -1,16 +1,18 @@
 {
     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
     "name": "com.nobleblocks/nobleblocks-mcp",
-    "description": "Search 340M+ papers, evaluate supplement claims, explore citation graphs & knowledge graph.",
+    "description": "Search scholarly papers and citation links, and work on your own NobleBlocks literature reviews.",
     "repository": {
         "url": "https://github.com/nobleblocks/nobleblocks-mcp",
         "source": "github"
     },
-    "version": "2.0.5",
+    "version": "5.0.0",
     "remotes": [
         {
             "type": "streamable-http",
             "url": "https://mcp.nobleblocks.com/mcp"
         }
-    ]
+    ],
+    "title": "NobleBlocks",
+    "websiteUrl": "https://www.nobleblocks.com/docs/mcp"
 }

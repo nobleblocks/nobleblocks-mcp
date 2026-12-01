@@ -1,11 +1,11 @@
 [project]
 name = "nobleblocks-mcp"
 version = "2.0.5"
-description = "MCP server exposing NobleBlocks 300M+ paper search to Claude Desktop, ChatGPT, Cursor, and other AI tools"
+description = "Earlier local client for the NobleBlocks paper database (no longer maintained; use the hosted connector at https://mcp.nobleblocks.com/mcp)"
 requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [{name = "NobleBlocks", email = "info@nobleblocks.com"}]
-keywords = ["mcp", "nobleblocks", "research", "papers", "academic", "search", "knowledge-graph", "vector-search", "pubmed", "arxiv"]
+keywords = ["mcp", "nobleblocks", "research", "papers", "academic", "search"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
