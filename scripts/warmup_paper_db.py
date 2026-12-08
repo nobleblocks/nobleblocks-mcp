@@ -13,6 +13,7 @@ Or on Paper DB EC2 startup:
   /opt/nobleblocks/scripts/warmup_paper_db.py
 """
 
+import os
 import asyncio
 import time
 import httpx
@@ -21,7 +22,7 @@ import httpx
 PAPER_DB_URL = "http://localhost:8000"
 # Fallback: use prod frontend
 FRONTEND_URL = "https://www.nobleblocks.com"
-INTERNAL_TOKEN = "***REMOVED***"
+INTERNAL_TOKEN = os.environ.get("NB_INTERNAL_TOKEN", "")
 
 # Top academic search terms — covers ~80% of search traffic patterns
 WARMUP_QUERIES = [

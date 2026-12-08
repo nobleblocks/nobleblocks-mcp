@@ -15,7 +15,7 @@ This ingestor focuses on:
 3. DOI-linked citations that map to our papers table
 
 Deploy:
-  DB_PASS=***REMOVED*** LENS_API_KEY=<key> python3 ingest_lens_scholarly.py [--since YYYY-MM-DD] [--limit N]
+  DB_PASS=... LENS_API_KEY=<key> python3 ingest_lens_scholarly.py [--since YYYY-MM-DD] [--limit N]
 """
 
 import requests

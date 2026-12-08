@@ -28,6 +28,7 @@ Monitor:
   psql -d paper_search -c "SELECT * FROM pg_stat_progress_create_index;"
 """
 
+import os
 import sys
 import time
 import psycopg2
@@ -37,7 +38,7 @@ DB_PARAMS = {
     "port": 5432,
     "dbname": "paper_search",
     "user": "nobleblocks",
-    "password": "***REMOVED***",
+    "password": os.environ.get("DB_PASS", ""),
     "connect_timeout": 10,
 }
 

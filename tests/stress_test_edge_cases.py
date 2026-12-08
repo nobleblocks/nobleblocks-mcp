@@ -9,6 +9,7 @@ special characters, and lit review features.
 Run: python3 tests/stress_test_edge_cases.py
 """
 
+import os
 import asyncio
 import time
 import json
@@ -23,7 +24,7 @@ MAX_CONCURRENT = 5
 HEADERS = {
     "User-Agent": "nobleblocks-mcp/2.0.0",
     "Accept": "application/json",
-    "x-internal-token": "***REMOVED***",
+    "x-internal-token": os.environ.get("NB_INTERNAL_TOKEN", ""),
 }
 
 # ─── Test categories ────────────────────────────────────────────────────────

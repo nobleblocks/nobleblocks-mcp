@@ -4,6 +4,7 @@ NobleBlocks MCP Stress Test — 100+ queries across all endpoints.
 Tests search, similar, lookup, citation-graph, and KG explore.
 Reports failures, latency, and edge cases.
 """
+import os
 import asyncio
 import httpx
 import json
@@ -16,7 +17,7 @@ API_BASE = "https://www.nobleblocks.com"
 HEADERS = {
     "User-Agent": "nobleblocks-mcp/2.0.0",
     "Accept": "application/json",
-    "x-internal-token": "***REMOVED***",
+    "x-internal-token": os.environ.get("NB_INTERNAL_TOKEN", ""),
 }
 TIMEOUT = 30.0
 MAX_CONCURRENT = 5  # Don't overwhelm prod

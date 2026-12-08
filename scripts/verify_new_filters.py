@@ -4,13 +4,14 @@ Verify new filters (open_access, doc_type, author_name, language) work correctly
 Tests against prod after Paper DB + frontend deploy.
 """
 
+import os
 import sys
 import json
 import time
 import urllib.request
 import urllib.parse
 
-INTERNAL_TOKEN = "***REMOVED***"
+INTERNAL_TOKEN = os.environ.get("NB_INTERNAL_TOKEN", "")
 PROD_URL = "https://www.nobleblocks.com/api/v1/papers/search"
 DEV_URL = "https://www.dev.nobleblocks.com/api/v1/papers/search"
 

@@ -47,11 +47,10 @@ import time
 import urllib.parse
 import urllib.request
 
-# Internal token bypasses auth for direct backend testing. Already present
-# throughout this repo's test scripts and in the deploy container env.
+# Internal token bypasses auth for direct backend testing; read from the environment.
 INTERNAL_TOKEN = os.environ.get(
     "NB_INTERNAL_TOKEN",
-    "***REMOVED***",
+    "",
 )
 
 DEV_URL = "https://www.dev.nobleblocks.com/api/v1/papers/search"

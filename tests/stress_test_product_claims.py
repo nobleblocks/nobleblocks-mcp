@@ -8,6 +8,7 @@ ingredient parsing, edge cases, and response quality.
 Run: python3 tests/stress_test_product_claims.py
 """
 
+import os
 import asyncio
 import time
 import json
@@ -23,7 +24,7 @@ HEADERS = {
     "User-Agent": "nobleblocks-mcp/2.0.0",
     "Accept": "application/json",
     "Content-Type": "application/json",
-    "x-internal-token": "***REMOVED***",
+    "x-internal-token": os.environ.get("NB_INTERNAL_TOKEN", ""),
 }
 
 # ─── Test categories ────────────────────────────────────────────────────────

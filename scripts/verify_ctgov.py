@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Verify ClinicalTrials.gov results appear in phase=fast (MCP) searches."""
+import os
 import httpx
 
 URL = "https://www.dev.nobleblocks.com/api/v1/papers/search"
-HEADERS = {"X-Internal-Token": "***REMOVED***"}
+HEADERS = {"X-Internal-Token": os.environ.get("NB_INTERNAL_TOKEN", "")}
 
 queries = [
     "Alzheimer disease clinical trial",

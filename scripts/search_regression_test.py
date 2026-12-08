@@ -11,6 +11,7 @@ Usage:
   python3 scripts/search_regression_test.py --mcp          # test via MCP endpoint
 """
 
+import os
 import sys
 import json
 import time
@@ -19,7 +20,7 @@ import urllib.request
 import urllib.parse
 
 # Internal token for direct API testing (bypasses auth)
-INTERNAL_TOKEN = "***REMOVED***"
+INTERNAL_TOKEN = os.environ.get("NB_INTERNAL_TOKEN", "")
 
 DEV_URL = "https://www.dev.nobleblocks.com/api/v1/papers/search"
 PROD_URL = "https://www.nobleblocks.com/api/v1/papers/search"

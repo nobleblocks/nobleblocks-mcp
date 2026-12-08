@@ -193,7 +193,7 @@ def main():
     container_env = {
         "NOBLEBLOCKS_API_BASE": "https://www.nobleblocks.com",
         "MCP_BASE_URL": "https://mcp.nobleblocks.com",
-        "NB_INTERNAL_TOKEN": "***REMOVED***",
+        "NB_INTERNAL_TOKEN": os.environ["NB_INTERNAL_TOKEN"],
         "MCP_HOST": "0.0.0.0",
         "MCP_PORT": "8080",
         "MCP_VERSION": new_version,
