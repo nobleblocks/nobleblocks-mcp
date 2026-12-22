@@ -1,16 +1,14 @@
 {
-    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-    "name": "com.nobleblocks/nobleblocks-mcp",
-    "description": "Search 340M+ papers, evaluate supplement claims, explore citation graphs & knowledge graph.",
-    "repository": {
-        "url": "https://github.com/nobleblocks/nobleblocks-mcp",
-        "source": "github"
-    },
-    "version": "2.0.5",
-    "remotes": [
-        {
-            "type": "streamable-http",
-            "url": "https://mcp.nobleblocks.com/mcp"
-        }
-    ]
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.nobleblocks/nobleblocks-mcp",
+  "title": "NobleBlocks",
+  "description": "Search 300M+ research papers and clinical trials. Get abstracts, DOIs, citations and BibTeX.",
+  "version": "5.2.0",
+  "websiteUrl": "https://www.nobleblocks.com/docs/mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.nobleblocks.com/mcp"
+    }
+  ]
 }

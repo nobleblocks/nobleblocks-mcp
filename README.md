@@ -1,197 +1,83 @@
-# NobleBlocks MCP Server
+# NobleBlocks MCP server
 
 <!-- mcp-name: com.nobleblocks/nobleblocks-mcp -->
 
-<p align="center">
-  <a href="https://registry.modelcontextprotocol.io"><img src="https://img.shields.io/badge/MCP_Registry-listed-brightgreen" alt="MCP Registry"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License"></a>
-  <a href="https://www.nobleblocks.com"><img src="https://img.shields.io/badge/papers-340M%2B-orange" alt="Papers"></a>
-</p>
+Search research papers and clinical trials on [NobleBlocks](https://www.nobleblocks.com) from Claude, ChatGPT, Cursor, VS Code and other AI assistants. Your assistant can look up a paper, follow its citations and give you a reference to paste.
 
-Search 340 million deduplicated academic papers from Claude Desktop, Claude Web, ChatGPT, Cursor, VS Code Copilot, or any MCP-compatible tool. Covers 15+ academic databases — all cross-linked through a biomedical knowledge graph with 1.3M+ entities and 109M+ paper connections.
+There is nothing to install. You need a NobleBlocks account.
 
-This is a thin authenticated client — all indexing, ranking, vector search, and knowledge graph traversal runs on the NobleBlocks backend. You get fast results without managing any infrastructure.
+## Connect
 
----
+Server address:
 
-## What's in the index
-
-| Source | Papers | Updates |
-|--------|--------|---------|
-| OpenAlex | ~250M works | Daily |
-| Semantic Scholar | ~220M papers | Weekly |
-| PubMed / MEDLINE | ~41M articles | Daily |
-| Europe PMC | ~43M articles | Daily |
-| Crossref | Incremental | Daily |
-| arXiv | ~2.5M preprints | Daily |
-| bioRxiv / medRxiv | ~1K/day | Daily |
-| ClinicalTrials.gov | ~582K trials | Daily |
-| Unpaywall | OA link resolution | Daily |
-| DBLP | Computer science | Via OpenAlex |
-| CORE | ~37M open access outputs | Coming soon |
-| BASE (Bielefeld) | Discovery metadata | Via OpenAlex |
-| DOAJ | Open access journals | Via Crossref |
-| Papers with Code | ML/AI benchmarks | Weekly |
-| Retraction Watch | Retraction status | Weekly |
-| USPTO / EPO patents | ~9.3M patent-paper links | Daily |
-| …and others | | |
-
-All sources are cross-deduplicated on DOI, PMID, and arXiv ID. Total unique records after dedup: **340M+** (June 2026).
-
-## Knowledge graph
-
-The search backend also maintains a biomedical knowledge graph (1.3M+ entities, 109M+ paper links) with genes, diseases, drugs, proteins, institutions, researchers, topics, genetic variants, and drug-target-disease relationships sourced from PubTator Central, DisGeNET, ChEMBL, UniProt, ROR, ORCID, Open Targets, and others.
-
-## Tools
-
-| Tool | What it does |
-|------|-------------|
-| `search_papers` | Full-text + semantic hybrid search with year/citation/source filters |
-| `get_paper` | Fetch metadata by DOI, PMID, arXiv ID, or OpenAlex ID |
-| `find_similar` | Find papers related by meaning, not just keyword matching |
-| `get_citation_graph` | Citation network — references and citing papers |
-| `search_by_entity` | Find papers linked to a gene, drug, disease, or institution via the KG |
-| `create_literature_review` | AI-generated structured lit review with citations (Pro) |
-
----
-
-## Get an API key
-
-All usage requires a free NobleBlocks account. Sign up takes 30 seconds:
-
-1. Go to [nobleblocks.com/signup](https://www.nobleblocks.com/auth/signup)
-2. Create an account (email or Google)
-3. Navigate to [Settings > API Keys](https://www.nobleblocks.com/settings/api-keys) and generate a key
-
-**Free plan**: 100 searches/day, 5 similar/day, citation graph access.
-**Pro plan**: 5,000 searches/day, literature review generation, priority support.
-
----
-
-## Quick start (Remote — no install needed)
-
-The easiest way to get started is the **remote connector** — no API keys, no Python install:
-
-1. Open [claude.ai](https://claude.ai) → Settings → Connectors (or Integrations)
-2. Click "Add" and paste: `https://mcp.nobleblocks.com/mcp`
-3. Sign in with your NobleBlocks account
-4. Ask Claude: *"Search for papers on CRISPR gene therapy"*
-
----
-
-## Install (Local)
-
-```bash
-uvx nobleblocks-mcp
+```
+https://mcp.nobleblocks.com/mcp
 ```
 
----
+1. Add this address to your assistant as a custom connector (a remote MCP server).
+2. Your browser opens NobleBlocks. Sign in, or create an account.
+3. Choose **Allow**. You go back to your assistant.
 
-## Configure Claude Desktop
+**Claude:** Settings → Connectors → Add custom connector.
 
-Add to your Claude Desktop config (`~/Library/Application Support/Claude/claude_desktop_config.json` on macOS):
+**Claude Code:** run this, then type `/mcp`, choose nobleblocks and sign in.
+
+```bash
+claude mcp add --transport http nobleblocks https://mcp.nobleblocks.com/mcp
+```
+
+**Cursor:** add this to `~/.cursor/mcp.json`.
 
 ```json
 {
   "mcpServers": {
-    "nobleblocks": {
-      "command": "nobleblocks-mcp",
-      "env": {
-        "NOBLEBLOCKS_API_KEY": "nb_pk_your_key_here"
-      }
-    }
+    "nobleblocks": { "url": "https://mcp.nobleblocks.com/mcp" }
   }
 }
 ```
 
-Restart Claude Desktop. The NobleBlocks tools will appear in the tools list.
+The [documentation](https://www.nobleblocks.com/docs/mcp) has the steps for ChatGPT, Codex, VS Code and Windsurf. It also explains how to use an API key if your assistant can't open a sign-in page.
 
-## Configure VS Code Copilot
+## What it can do
 
-Add to `.vscode/mcp.json` in your project:
+All 12 tools only read. They never change anything in your account.
 
-```json
-{
-  "servers": {
-    "nobleblocks": {
-      "command": "nobleblocks-mcp",
-      "env": {
-        "NOBLEBLOCKS_API_KEY": "nb_pk_your_key_here"
-      }
-    }
-  }
-}
-```
+| Tool | What it does |
+|---|---|
+| `search_papers` | Finds papers and preprints by topic, with filters for year and citations |
+| `search_trials` | Finds clinical trials registered at ClinicalTrials.gov |
+| `get_paper` | Gives the details of one paper: authors, journal, abstract, identifiers, retraction status |
+| `get_citing_papers` | Lists the papers that cite a paper |
+| `get_references` | Lists the papers a paper cites |
+| `find_similar` | Finds papers on the same topic as a paper |
+| `search_authors` | Finds researchers by name |
+| `get_author` | Shows a researcher's profile and linked papers |
+| `get_citation` | Writes one reference in BibTeX, RIS or APA 7 |
+| `cite_papers` | Writes a reference list for up to 50 papers |
+| `search`, `fetch` | The same search and lookup, in the form some assistants expect |
 
-## Configure Cursor / Cline / Continue
+## Try it
 
-Point your editor's MCP settings at the `nobleblocks-mcp` command with stdio transport. Set `NOBLEBLOCKS_API_KEY` in the environment.
+- "Find recent papers on mRNA vaccine stability published after 2022."
+- "Get the details of DOI 10.1038/s41586-020-2649-2."
+- "Which papers cite it most? Give me the top five in BibTeX."
 
----
+Check a paper itself before you rely on it. An assistant can misread an abstract.
 
-## CLI usage
+## Your account
 
-You can also search directly from the terminal:
+See or disconnect your assistants in Settings → Connected apps on NobleBlocks. The [privacy policy](https://www.nobleblocks.com/privacy) says what we keep when you use the connector.
 
-```bash
-# Search papers
-nobleblocks search "CRISPR base editing" --limit 5 --min-year 2022
+Fair-use limits apply. Bulk download is not offered.
 
-# Get a specific paper
-nobleblocks get 10.1038/s41586-020-2649-2
+## The old local version
 
-# Find similar papers
-nobleblocks similar "Attention Is All You Need"
+The version that ran on your own computer is no longer maintained; its code is in the [v2.0.0 release](https://github.com/nobleblocks/nobleblocks-mcp/releases/tag/v2.0.0).
 
-# Citation graph
-nobleblocks citations 10.1038/s41586-020-2649-2 --direction both
-```
+## Help
 
-All CLI commands require `NOBLEBLOCKS_API_KEY` set in your environment (or pass `--key`).
-
----
-
-## Environment variables
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `NOBLEBLOCKS_API_KEY` | *(required)* | Your API key from nobleblocks.com |
-| `NOBLEBLOCKS_API_BASE` | `https://www.nobleblocks.com` | API endpoint |
-| `LOG_LEVEL` | `INFO` | Logging verbosity |
-
----
-
-## Examples
-
-Once configured, ask naturally in Claude/Cursor:
-
-> "Find the most-cited papers on CRISPR base editing from 2022-2024"
-
-> "Show me papers similar to 'Attention Is All You Need' by Vaswani"
-
-> "What papers cite DOI 10.1038/s41586-020-2649-2?"
-
-> "Find papers linking BRCA1 to drug resistance"
-
-> "Generate a literature review on CAR-T cell therapy in solid tumors"
-
----
-
-## Development
-
-```bash
-git clone https://github.com/nobleblocks/nobleblocks-mcp.git
-cd nobleblocks-mcp
-pip install -e .
-
-# Test with MCP Inspector
-npx @modelcontextprotocol/inspector nobleblocks-mcp
-```
+Write to [info@nobleblocks.com](mailto:info@nobleblocks.com) or [open an issue](https://github.com/nobleblocks/nobleblocks-mcp/issues). Never put an API key in an issue.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
-
----
-
-Built by [NobleBlocks](https://www.nobleblocks.com) — the academic research platform for the AI era.
+MIT. See [LICENSE](LICENSE).
