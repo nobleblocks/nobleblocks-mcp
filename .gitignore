@@ -1,0 +1,14 @@
+__pycache__/
+*.egg-info/
+dist/
+build/
+.eggs/
+*.pyc
+*.pyo
+.env
+.env.example
+.venv/
+venv/
+*.whl
+*.tar.gz
+*.pem

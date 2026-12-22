@@ -1,0 +1,41 @@
+[project]
+name = "nobleblocks-mcp"
+version = "2.0.5"
+description = "MCP server exposing NobleBlocks 300M+ paper search to Claude Desktop, ChatGPT, Cursor, and other AI tools"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "NobleBlocks", email = "info@nobleblocks.com"}]
+keywords = ["mcp", "nobleblocks", "research", "papers", "academic", "search", "knowledge-graph", "vector-search", "pubmed", "arxiv"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Text Processing :: Indexing",
+]
+readme = "README.md"
+dependencies = [
+    "mcp>=1.0.0,<2",
+    "httpx>=0.27.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.urls]
+Homepage = "https://www.nobleblocks.com"
+Repository = "https://github.com/nobleblocks/nobleblocks-mcp"
+Documentation = "https://www.nobleblocks.com/docs/mcp"
+
+[project.scripts]
+nobleblocks-mcp = "nobleblocks_mcp.server:main"
+nobleblocks = "nobleblocks_mcp.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["nobleblocks_mcp"]
